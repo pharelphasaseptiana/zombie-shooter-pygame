@@ -1,0 +1,165 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="32" height="24" tilewidth="64" tileheight="64" infinite="0">
+  <tileset firstgid="1" name="survival_tiles" tilewidth="64" tileheight="64" tilecount="8" columns="4">
+    <image source="tileset.png" width="256" height="128" />
+  </tileset>
+  <layer id="1" name="Ground" width="32" height="24">
+    <data encoding="csv">
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,
+5,5,5,5,5,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+</data>
+  </layer>
+  <layer id="2" name="Walls" width="32" height="24">
+    <data encoding="csv">
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,3,0,0,3,3,3,3,3,0,0,0,0,3,
+3,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3,0,0,0,0,3,
+3,0,0,0,0,0,4,0,0,0,3,0,0,4,0,0,0,3,0,0,0,0,0,0,0,0,3,0,8,0,0,3,
+3,0,0,0,0,0,4,0,0,0,3,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,8,0,0,0,7,7,7,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,3,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,3,0,0,3,3,3,3,3,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,8,0,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,3,
+3,0,0,8,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,
+3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+</data>
+  </layer>
+  <objectgroup id="3" name="Obstacles">
+    <object id="1" name="wall" x="0" y="0" width="2048" height="64" />
+    <object id="2" name="wall" x="0" y="64" width="64" height="64" />
+    <object id="3" name="wall" x="1984" y="64" width="64" height="64" />
+    <object id="4" name="wall" x="0" y="128" width="64" height="64" />
+    <object id="5" name="wall" x="1984" y="128" width="64" height="64" />
+    <object id="6" name="wall" x="0" y="192" width="64" height="64" />
+    <object id="7" name="wall" x="1088" y="192" width="192" height="64" />
+    <object id="8" name="wall" x="1408" y="192" width="320" height="64" />
+    <object id="9" name="wall" x="1984" y="192" width="64" height="64" />
+    <object id="10" name="wall" x="0" y="256" width="64" height="64" />
+    <object id="11" name="wall" x="128" y="256" width="64" height="64" />
+    <object id="12" name="wall" x="1088" y="256" width="64" height="64" />
+    <object id="13" name="wall" x="1664" y="256" width="64" height="64" />
+    <object id="14" name="wall" x="1984" y="256" width="64" height="64" />
+    <object id="15" name="wall" x="0" y="320" width="64" height="64" />
+    <object id="16" name="wall" x="384" y="320" width="64" height="64" />
+    <object id="17" name="wall" x="640" y="320" width="64" height="64" />
+    <object id="18" name="wall" x="832" y="320" width="64" height="64" />
+    <object id="19" name="wall" x="1088" y="320" width="64" height="64" />
+    <object id="20" name="wall" x="1664" y="320" width="64" height="64" />
+    <object id="21" name="wall" x="1792" y="320" width="64" height="64" />
+    <object id="22" name="wall" x="1984" y="320" width="64" height="64" />
+    <object id="23" name="wall" x="0" y="384" width="64" height="64" />
+    <object id="24" name="wall" x="384" y="384" width="64" height="64" />
+    <object id="25" name="wall" x="640" y="384" width="64" height="64" />
+    <object id="26" name="wall" x="1088" y="384" width="64" height="64" />
+    <object id="27" name="wall" x="1664" y="384" width="64" height="64" />
+    <object id="28" name="wall" x="1984" y="384" width="64" height="64" />
+    <object id="29" name="wall" x="0" y="448" width="64" height="64" />
+    <object id="30" name="wall" x="640" y="448" width="64" height="64" />
+    <object id="31" name="wall" x="1344" y="448" width="128" height="64" />
+    <object id="32" name="wall" x="1984" y="448" width="64" height="64" />
+    <object id="33" name="wall" x="0" y="512" width="64" height="64" />
+    <object id="34" name="wall" x="640" y="512" width="64" height="64" />
+    <object id="35" name="wall" x="1984" y="512" width="64" height="64" />
+    <object id="36" name="wall" x="0" y="576" width="64" height="64" />
+    <object id="37" name="wall" x="192" y="576" width="64" height="64" />
+    <object id="38" name="wall" x="448" y="576" width="192" height="64" />
+    <object id="39" name="wall" x="1088" y="576" width="64" height="64" />
+    <object id="40" name="wall" x="1664" y="576" width="64" height="64" />
+    <object id="41" name="wall" x="1984" y="576" width="64" height="64" />
+    <object id="42" name="wall" x="0" y="640" width="64" height="64" />
+    <object id="43" name="wall" x="1088" y="640" width="64" height="64" />
+    <object id="44" name="wall" x="1664" y="640" width="64" height="64" />
+    <object id="45" name="wall" x="1984" y="640" width="64" height="64" />
+    <object id="46" name="wall" x="0" y="704" width="64" height="64" />
+    <object id="47" name="wall" x="1088" y="704" width="192" height="64" />
+    <object id="48" name="wall" x="1408" y="704" width="320" height="64" />
+    <object id="49" name="wall" x="1984" y="704" width="64" height="64" />
+    <object id="50" name="wall" x="0" y="768" width="64" height="64" />
+    <object id="51" name="wall" x="1856" y="768" width="64" height="64" />
+    <object id="52" name="wall" x="1984" y="768" width="64" height="64" />
+    <object id="53" name="wall" x="0" y="832" width="64" height="64" />
+    <object id="54" name="wall" x="1984" y="832" width="64" height="64" />
+    <object id="55" name="wall" x="0" y="896" width="64" height="64" />
+    <object id="56" name="wall" x="1984" y="896" width="64" height="64" />
+    <object id="57" name="wall" x="0" y="960" width="64" height="64" />
+    <object id="58" name="wall" x="128" y="960" width="64" height="64" />
+    <object id="59" name="wall" x="896" y="960" width="128" height="64" />
+    <object id="60" name="wall" x="1984" y="960" width="64" height="64" />
+    <object id="61" name="wall" x="0" y="1024" width="64" height="64" />
+    <object id="62" name="wall" x="1216" y="1024" width="64" height="64" />
+    <object id="63" name="wall" x="1984" y="1024" width="64" height="64" />
+    <object id="64" name="wall" x="0" y="1088" width="64" height="64" />
+    <object id="65" name="wall" x="1984" y="1088" width="64" height="64" />
+    <object id="66" name="wall" x="0" y="1152" width="64" height="64" />
+    <object id="67" name="wall" x="1984" y="1152" width="64" height="64" />
+    <object id="68" name="wall" x="0" y="1216" width="64" height="64" />
+    <object id="69" name="wall" x="1792" y="1216" width="64" height="64" />
+    <object id="70" name="wall" x="1984" y="1216" width="64" height="64" />
+    <object id="71" name="wall" x="0" y="1280" width="64" height="64" />
+    <object id="72" name="wall" x="192" y="1280" width="64" height="64" />
+    <object id="73" name="wall" x="512" y="1280" width="64" height="64" />
+    <object id="74" name="wall" x="1408" y="1280" width="64" height="64" />
+    <object id="75" name="wall" x="1984" y="1280" width="64" height="64" />
+    <object id="76" name="wall" x="0" y="1344" width="64" height="64" />
+    <object id="77" name="wall" x="896" y="1344" width="64" height="64" />
+    <object id="78" name="wall" x="1984" y="1344" width="64" height="64" />
+    <object id="79" name="wall" x="0" y="1408" width="64" height="64" />
+    <object id="80" name="wall" x="1984" y="1408" width="64" height="64" />
+    <object id="81" name="wall" x="0" y="1472" width="2048" height="64" />
+  </objectgroup>
+  <objectgroup id="4" name="Entities">
+    <object id="82" name="player" x="480" y="480" width="32" height="32" />
+    <object id="83" name="shotgun" x="800" y="416" width="32" height="32" />
+    <object id="84" name="shotgun" x="1504" y="544" width="32" height="32" />
+    <object id="85" name="health" x="544" y="736" width="32" height="32" />
+    <object id="86" name="health" x="1312" y="608" width="32" height="32" />
+    <object id="87" name="health" x="1056" y="1184" width="32" height="32" />
+    <object id="88" name="zombie" x="864" y="544" width="32" height="32" />
+    <object id="89" name="zombie" x="992" y="352" width="32" height="32" />
+    <object id="90" name="zombie" x="1184" y="416" width="32" height="32" />
+    <object id="91" name="zombie" x="1440" y="352" width="32" height="32" />
+    <object id="92" name="zombie" x="1568" y="608" width="32" height="32" />
+    <object id="93" name="zombie" x="1312" y="864" width="32" height="32" />
+    <object id="94" name="zombie" x="800" y="928" width="32" height="32" />
+    <object id="95" name="zombie" x="480" y="992" width="32" height="32" />
+    <object id="96" name="zombie" x="736" y="1248" width="32" height="32" />
+    <object id="97" name="zombie" x="1184" y="1248" width="32" height="32" />
+    <object id="98" name="zombie" x="1632" y="1056" width="32" height="32" />
+    <object id="99" name="zombie" x="1824" y="608" width="32" height="32" />
+  </objectgroup>
+</map>
