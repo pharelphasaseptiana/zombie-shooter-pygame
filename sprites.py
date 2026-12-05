@@ -1,5 +1,6 @@
 """Sprite classes and physics collision helpers for Zombie Survival Shooter."""
 
+from itertools import chain
 import random
 
 import pygame
@@ -54,6 +55,13 @@ class Player(pygame.sprite.Sprite):
         self.rot_speed = 0.0
         self.health = settings.PLAYER_HEALTH
         self.last_shot = 0
+        self.damaged = False
+        self.damage_alpha = iter(())
+
+    def hit(self) -> None:
+        """Trigger damage flash sequence when injured by a zombie."""
+        self.damaged = True
+        self.damage_alpha = chain(settings.DAMAGE_ALPHA * 4)
 
     def get_keys(self) -> None:
         """Read keyboard movement and rotation inputs."""
@@ -95,6 +103,9 @@ class Player(pygame.sprite.Sprite):
                 weapon_cfg["bullet_lifetime"],
             )
 
+        if self.game.gun_flashes:
+            MuzzleFlash(self.game, spawn_pos)
+
         sounds = self.game.weapon_sounds.get(self.weapon, [])
         if sounds:
             snd = random.choice(sounds)
@@ -116,6 +127,12 @@ class Player(pygame.sprite.Sprite):
             else self.game.player_img
         )
         self.image = pygame.transform.rotate(base_img, self.rot)
+        if self.damaged:
+            try:
+                alpha = next(self.damage_alpha)
+                self.image.fill((255, 120, 120, alpha), special_flags=pygame.BLEND_RGBA_MULT)
+            except StopIteration:
+                self.damaged = False
         self.rect = self.image.get_rect()
         self.rect.center = self.pos
         self.pos += self.vel * self.game.dt
@@ -284,3 +301,25 @@ class Item(pygame.sprite.Sprite):
         if self.step > settings.BOB_RANGE:
             self.step = 0.0
             self.dir *= -1
+
+
+class MuzzleFlash(pygame.sprite.Sprite):
+    """Short-lived muzzle flash burst spawned at weapon barrel tip."""
+
+    def __init__(self, game, pos: Vector2) -> None:
+        self._layer = settings.EFFECTS_LAYER
+        self.groups = game.all_sprites
+        super().__init__(self.groups)
+        self.game = game
+        size = random.randint(24, 48)
+        base = random.choice(game.gun_flashes)
+        self.image = pygame.transform.scale(base, (size, size))
+        self.rect = self.image.get_rect()
+        self.pos = Vector2(pos)
+        self.rect.center = self.pos
+        self.spawn_time = pygame.time.get_ticks()
+
+    def update(self) -> None:
+        """Destroy flash after `FLASH_DURATION` milliseconds."""
+        if pygame.time.get_ticks() - self.spawn_time > settings.FLASH_DURATION:
+            self.kill()
