@@ -252,14 +252,18 @@ class Game:
             align="center",
         )
 
-        # Bottom controls hint bar
+        # Bottom controls hint bar with dark accessible backdrop
+        hint_bar = pygame.Surface((620, 26), pygame.SRCALPHA)
+        hint_bar.fill((11, 11, 16, 205))
+        pygame.draw.rect(hint_bar, settings.BORDER_COLOR, hint_bar.get_rect(), width=1, border_radius=6)
+        self.screen.blit(hint_bar, (settings.WIDTH // 2 - 310, settings.HEIGHT - 30))
         self.draw_text(
             "WASD / Arrows: Move & Aim   |   SPACE / Click: Shoot   |   P / ESC: Pause",
             self.hud_font,
             14,
-            settings.LIGHTGREY,
+            settings.WHITE,
             settings.WIDTH / 2,
-            settings.HEIGHT - 16,
+            settings.HEIGHT - 17,
             align="center",
         )
 
