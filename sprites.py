@@ -4,6 +4,7 @@ import random
 
 import pygame
 from pygame.math import Vector2
+import pytweening as tween
 
 import settings
 from tilemap import collide_hit_rect
@@ -67,6 +68,39 @@ class Player(pygame.sprite.Sprite):
             self.vel = Vector2(settings.PLAYER_SPEED, 0).rotate(-self.rot)
         if keys[pygame.K_DOWN] or keys[pygame.K_s]:
             self.vel = Vector2(-settings.PLAYER_SPEED / 2, 0).rotate(-self.rot)
+        if keys[pygame.K_SPACE] or pygame.mouse.get_pressed()[0]:
+            self.shoot()
+
+    def shoot(self) -> None:
+        """Fire projectile(s) for the active weapon when off cooldown."""
+        now = pygame.time.get_ticks()
+        weapon_cfg = settings.WEAPONS[self.weapon]
+        if now - self.last_shot <= weapon_cfg["rate"]:
+            return
+
+        self.last_shot = now
+        dir_vec = Vector2(1, 0).rotate(-self.rot)
+        spawn_pos = self.pos + settings.BARREL_OFFSET.rotate(-self.rot)
+        self.vel = Vector2(-weapon_cfg["kickback"], 0).rotate(-self.rot)
+
+        for _ in range(weapon_cfg["bullet_count"]):
+            spread = random.uniform(-weapon_cfg["spread"], weapon_cfg["spread"])
+            vel = dir_vec.rotate(spread) * weapon_cfg["bullet_speed"]
+            Bullet(
+                self.game,
+                spawn_pos,
+                vel,
+                weapon_cfg["damage"],
+                weapon_cfg["bullet_size"],
+                weapon_cfg["bullet_lifetime"],
+            )
+
+        sounds = self.game.weapon_sounds.get(self.weapon, [])
+        if sounds:
+            snd = random.choice(sounds)
+            if snd.get_num_channels() > 2:
+                snd.stop()
+            snd.play()
 
     def add_health(self, amount: int) -> None:
         """Restore player health up to `PLAYER_HEALTH`."""
@@ -186,3 +220,67 @@ class Mob(pygame.sprite.Sprite):
         pygame.draw.rect(self.image, settings.DARKGREY, bg_bar)
         if bar_w > 0:
             pygame.draw.rect(self.image, col, self.health_bar)
+
+
+class Bullet(pygame.sprite.Sprite):
+    """Projectile fired by the player with directional sprite and lifetime."""
+
+    def __init__(
+        self,
+        game,
+        pos: Vector2,
+        vel: Vector2,
+        damage: int,
+        size_key: str,
+        lifetime: int,
+    ) -> None:
+        self._layer = settings.BULLET_LAYER
+        self.groups = game.all_sprites, game.bullets
+        super().__init__(self.groups)
+        self.game = game
+        angle = vel.angle_to(Vector2(1, 0))
+        self.image = pygame.transform.rotate(game.bullet_images[size_key], angle)
+        self.rect = self.image.get_rect()
+        self.pos = Vector2(pos)
+        self.rect.center = self.pos
+        self.vel = vel
+        self.damage = damage
+        self.lifetime = lifetime
+        self.spawn_time = pygame.time.get_ticks()
+
+    def update(self) -> None:
+        """Advance bullet trajectory and destroy on wall hit or expiration."""
+        self.pos += self.vel * self.game.dt
+        self.rect.center = self.pos
+        if pygame.sprite.spritecollideany(self, self.game.walls):
+            self.kill()
+            return
+        if pygame.time.get_ticks() - self.spawn_time > self.lifetime:
+            self.kill()
+
+
+class Item(pygame.sprite.Sprite):
+    """Collectible map item (health pack or shotgun upgrade) with tween bobbing."""
+
+    def __init__(self, game, pos: tuple[float, float], item_type: str) -> None:
+        self._layer = settings.ITEMS_LAYER
+        self.groups = game.all_sprites, game.items
+        super().__init__(self.groups)
+        self.game = game
+        self.type = item_type
+        self.image = game.item_images[item_type]
+        self.rect = self.image.get_rect()
+        self.pos = Vector2(pos)
+        self.rect.center = self.pos
+        self.tween = tween.easeInOutSine
+        self.step = 0.0
+        self.dir = 1
+
+    def update(self) -> None:
+        """Animate vertical bobbing using eased progress along `BOB_RANGE`."""
+        offset = settings.BOB_RANGE * (self.tween(self.step / settings.BOB_RANGE) - 0.5)
+        self.rect.centery = self.pos.y + offset * self.dir
+        self.step += settings.BOB_SPEED
+        if self.step > settings.BOB_RANGE:
+            self.step = 0.0
+            self.dir *= -1
