@@ -1,5 +1,7 @@
 """Sprite classes and physics collision helpers for Zombie Survival Shooter."""
 
+import random
+
 import pygame
 from pygame.math import Vector2
 
@@ -103,3 +105,84 @@ class Obstacle(pygame.sprite.Sprite):
         self.y = y
         self.rect.x = x
         self.rect.y = y
+
+
+class Mob(pygame.sprite.Sprite):
+    """Zombie enemy that detects, steers toward, and chases the player."""
+
+    def __init__(self, game, x: float, y: float) -> None:
+        self._layer = settings.MOB_LAYER
+        self.groups = game.all_sprites, game.mobs
+        super().__init__(self.groups)
+        self.game = game
+        self.image = game.mob_img.copy()
+        self.rect = self.image.get_rect()
+        self.hit_rect = settings.MOB_HIT_RECT.copy()
+        self.pos = Vector2(x, y)
+        self.rect.center = self.pos
+        self.hit_rect.center = self.pos
+        self.vel = Vector2(0, 0)
+        self.acc = Vector2(0, 0)
+        self.rot = 0.0
+        self.speed = random.choice(settings.MOB_SPEEDS)
+        self.health = settings.MOB_HEALTH
+
+    def avoid_mobs(self) -> None:
+        """Accumulate separation steering away from nearby zombies."""
+        for mob in self.game.mobs:
+            if mob is not self:
+                dist = self.pos - mob.pos
+                if 0 < dist.length() < settings.AVOID_RADIUS:
+                    self.acc += dist.normalize()
+
+    def update(self) -> None:
+        """Chase player if within `DETECT_RADIUS`, collide with walls, or die."""
+        if self.health <= 0:
+            if self.game.zombie_hit_sounds:
+                random.choice(self.game.zombie_hit_sounds).play()
+            die_snd = self.game.effects_sounds.get("zombie_die")
+            if die_snd:
+                die_snd.play()
+            self.kill()
+            splat_pos = self.pos - Vector2(32, 32)
+            self.game.map_img.blit(self.game.splat, splat_pos)
+            return
+
+        target_dist = self.game.player.pos - self.pos
+        if target_dist.length_squared() < settings.DETECT_RADIUS ** 2:
+            if self.game.zombie_moan_sounds and random.random() < 0.002:
+                random.choice(self.game.zombie_moan_sounds).play()
+            self.rot = target_dist.angle_to(Vector2(1, 0))
+            self.image = pygame.transform.rotate(self.game.mob_img, self.rot)
+            self.rect = self.image.get_rect()
+            self.rect.center = self.pos
+            self.acc = Vector2(1, 0).rotate(-self.rot)
+            self.avoid_mobs()
+            if self.acc.length_squared() > 0:
+                self.acc.scale_to_length(self.speed)
+            self.acc += self.vel * -1
+            self.vel += self.acc * self.game.dt
+            self.pos += self.vel * self.game.dt + 0.5 * self.acc * (self.game.dt ** 2)
+            self.hit_rect.centerx = self.pos.x
+            collide_with_walls(self, self.game.walls, "x")
+            self.hit_rect.centery = self.pos.y
+            collide_with_walls(self, self.game.walls, "y")
+            self.rect.center = self.hit_rect.center
+
+    def draw_health(self) -> None:
+        """Draw a crisp overhead health bar when the zombie has taken damage."""
+        if self.health >= settings.MOB_HEALTH:
+            return
+        ratio = max(0.0, self.health / settings.MOB_HEALTH)
+        if ratio > 0.6:
+            col = settings.GREEN
+        elif ratio > 0.3:
+            col = settings.YELLOW
+        else:
+            col = settings.RED
+        bar_w = int(self.rect.width * ratio)
+        self.health_bar = pygame.Rect(0, 0, bar_w, 6)
+        bg_bar = pygame.Rect(0, 0, self.rect.width, 6)
+        pygame.draw.rect(self.image, settings.DARKGREY, bg_bar)
+        if bar_w > 0:
+            pygame.draw.rect(self.image, col, self.health_bar)
